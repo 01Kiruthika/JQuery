@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Library Management</h2>
+
+        <select id="category">
+            <option value="">Select Category</option>
+            <option value="add">Add Book</option>
+            <option value="borrow">Borrow Book</option>
+        </select>
+
+        <input type="text" id="name" placeholder="Book Name">
+
+        <input type="number" id="stock" placeholder="Stock / Borrow Count">
+
+        <button id="submit">Submit</button>
+        <button id="print">Print</button>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Stock</th>
+                    <th>Borrow</th>
+                </tr>
+            </thead>
+
+            <tbody id="tableBody"></tbody>
+
+        </table>
+
+        <div class="summary">
+
+            <h3>Summary</h3>
+
+            <p>Total Stock : <span id="total">0</span></p>
+            <p>Borrowed Books : <span id="borrow">0</span></p>
+            <p>Remaining Books : <span id="remain">0</span></p>
+
+        </div>
+
+</body>
+
+</html>
