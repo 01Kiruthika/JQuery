@@ -1,10 +1,29 @@
 $(document).ready(function () {
+    let calculatetotals = () => {
+
+        let library = JSON.parse(localStorage.getItem("library")) || []
+
+        let totalstock = 0;
+        let borrowbooks = 0;
+
+        library.map(book => {
+            totalstock += book.stock;
+            borrowbooks += book.borrow;
+        });
+
+        let remainstock = totalstock;
+
+        $("#totalstock").text(totalstock);
+        $("#borrowbooks").text(borrowbooks);
+        $("#remainingstock").text(remainstock);
+    }
 
 
     let librarytable = () => {
+        debugger;
 
-        let library = JSON.parse(localStorage.getItem("library")) || [];
-        let newbooks = "";
+        let library = JSON.parse(localStorage.getItem("library")) || []
+        let newbooks = ""
 
         if (library && library.length > 0) {
 
@@ -22,10 +41,23 @@ $(document).ready(function () {
 
             });
 
+        } else {
+
+            newbooks= `
+                <tr>
+                    <td colspan="5">No records found</td>
+                </tr>`
         }
 
-        $("#tableBody").html(newbooks);
+        $("#tableBody").html(newbooks)
+
+
+
+
     };
+
+    calculatetotals()
+
 
     librarytable()
 
@@ -157,25 +189,36 @@ $(document).ready(function () {
                 });
                 return
             }
-           let finalstock = book.stock - parseInt(stock) 
-           let finalborrow = book.borrow + parseInt(stock) 
+            let finalstock = book.stock - parseInt(stock)
+            let finalborrow = book.borrow + parseInt(stock)
 
             book.stock = category === "Borrow" ? finalstock : book.stock
-            book.borrow = category === "Borrow" ?  finalborrow : book.borrow
+            book.borrow = category === "Borrow" ? finalborrow : book.borrow
 
         }
 
         if (category != "" && name != "" && stock != "" && stock >= 0) {
             localStorage.setItem("library", JSON.stringify(library))
             librarytable()
+            calculatetotals()
             $("#Category").val("")
             $("#name").val("")
             $("#stock").val("")
         }
-    })
 
 
-    $("#printme").on("click",()=>{
+
+
+
+    });
+
+
+
+    $("#printme").on("click", () => {
         window.print()
     })
+
+
+
+
 })
